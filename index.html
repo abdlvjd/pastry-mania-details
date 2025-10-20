@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pastry Mania</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <!-- Welcome Animation -->
+    <div class="welcome-overlay">
+        <div class="welcome-text">Welcome! 👋</div>
+    </div>
+
+    <div class="container">
+        <div class="logo">
+            <img src="./logo.jpg" width="100px" height="100px" alt="Pastry Mania Logo">
+        </div>
+
+        <div class="links-container">
+            <a href="https://www.instagram.com/pastry_mania_?igsh=cnBiMWgwaWttbGg=" target="_blank" class="link-card">
+                <div class="icon instagram-icon">
+                    <i class="fab fa-instagram"></i>
+                </div>
+                <div class="link-content">
+                    <div class="link-title">Instagram</div>
+                    <div class="link-subtitle">Follow us on Instagram</div>
+                </div>
+                <div class="arrow">→</div>
+            </a>
+
+            <a href="https://wa.me/917025500740" target="_blank" class="link-card">
+                <div class="icon whatsapp-icon">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <div class="link-content">
+                    <div class="link-title">WhatsApp</div>
+                    <div class="link-subtitle">Chat with us</div>
+                </div>
+                <div class="arrow">→</div>
+            </a>
+
+            <div class="link-card" onclick="openModal('reviewModal')">
+                <div class="icon review-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="link-content">
+                    <div class="link-title">Review</div>
+                    <div class="link-subtitle">Share your experience</div>
+                </div>
+                <div class="arrow">→</div>
+            </div>
+
+            <div class="link-card" onclick="openModal('locationModal')">
+                <div class="icon location-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="link-content">
+                    <div class="link-title">Location</div>
+                    <div class="link-subtitle">Find us on the map</div>
+                </div>
+                <div class="arrow">→</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Modal -->
+    <div id="reviewModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('reviewModal')">×</button>
+            <h2 class="modal-title">Leave a Review</h2>
+            <form class="review-form" onsubmit="submitReview(event)">
+                <div class="form-group">
+                    <label>Rating</label>
+                    <div class="rating" id="rating">
+                        <span class="star" data-rating="1">★</span>
+                        <span class="star" data-rating="2">★</span>
+                        <span class="star" data-rating="3">★</span>
+                        <span class="star" data-rating="4">★</span>
+                        <span class="star" data-rating="5">★</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                    <label>Review</label>
+                    <textarea placeholder="Share your experience..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Submit Review</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Location Modal -->
+    <div id="locationModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('locationModal')">×</button>
+            <h2 class="modal-title">Our Location</h2>
+            <div class="location-content">
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <div class="address">
+                    <strong>Pastry Mania</strong><br>
+                    Immadihalli Main Rd<br>
+                    Immadihalli, Whitefield, <br>
+                    Bengaluru, Karnataka 560066
+                </div>
+                <a href="https://www.google.com/maps/place/Immadihalli+Main+Rd,+Bengaluru,+Karnataka/@12.9698767,77.7638635,17z/data=!3m1!4b1!4m6!3m5!1s0x3bae0de4b35260ff:0xc743e15843601c5e!8m2!3d12.9698767!4d77.7664384!16s%2Fg%2F1hjgt5g7x?authuser=0&entry=ttu&g_ep=EgoyMDI1MTAxMy4wIKXMDSoASAFQAw%3D%3D"
+                    target="_blank" class="directions-btn">
+                    <i class="fas fa-directions"></i> Get Directions
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
