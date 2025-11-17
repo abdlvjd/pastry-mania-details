@@ -2,77 +2,840 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pastry Mania</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pastry Mania - The Cake Boutique</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="./styles.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
+                sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #fff5f7 50%, #ffe8f5 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Desktop Block - Hide content on desktop */
+        @media (min-width: 1024px) {
+            body::before {
+                content: 'This page is optimized for mobile and tablet devices only 📱';
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                color: #2d3436;
+                font-size: 24px;
+                text-align: center;
+                z-index: 10000;
+                background: white;
+                padding: 50px;
+                border-radius: 24px;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+                max-width: 600px;
+                line-height: 1.6;
+            }
+
+            .container,
+            .welcome-overlay {
+                display: none !important;
+            }
+        }
+
+        /* Welcome Animation Overlay */
+        .welcome-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            animation: fadeOut 0.8s ease-in-out 2.5s forwards;
+        }
+
+        .welcome-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounceIn 1s ease-out;
+        }
+
+        .welcome-text {
+            font-size: 42px;
+            font-weight: 800;
+            color: white;
+            text-align: center;
+            animation: slideUp 1s ease-out;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .welcome-subtext {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 10px;
+            animation: slideUp 1s ease-out 0.2s backwards;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+
+            50% {
+                transform: scale(1.2) rotate(10deg);
+            }
+
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            0% {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            border-radius: 24px;
+            padding: 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            opacity: 0;
+            transform: scale(0.9);
+            animation: containerAppear 0.6s ease-out 2.8s forwards;
+        }
+
+        @keyframes containerAppear {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            padding: 40px 30px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path fill="%23ffffff" fill-opacity="0.1" d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path></svg>') repeat-x;
+            background-size: 100% 30px;
+            opacity: 0.3;
+        }
+
+        .logo-wrapper {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid #fff;
+            margin: 0 auto;
+            /* visible ring */
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            /* crop to circle */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* center the image */
+            background: white;
+            /* ensures transparent parts read as white */
+            padding: 6px;
+            /* small inner padding so image doesn't touch border */
+        }
+
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            /* show entire logo inside the circle */
+            display: block;
+        }
+
+        .brand-name {
+            font-size: 32px;
+            font-weight: 800;
+            color: white;
+            margin: 15px 0 5px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .tagline {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 500;
+        }
+
+        /* Content Section */
+        .content {
+            padding: 30px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2d3436;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: #ff6b9d;
+        }
+
+        /* Link Cards */
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .link-card {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            color: inherit;
+            border: 2px solid transparent;
+        }
+
+        .link-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(255, 107, 157, 0.2);
+            border-color: #ff6b9d;
+            background: white;
+        }
+
+        .link-card:active {
+            transform: translateY(-2px);
+        }
+
+        .icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .instagram-icon {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: white;
+        }
+
+        .whatsapp-icon {
+            background: #25D366;
+            color: white;
+        }
+
+        .review-icon {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .location-icon {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .link-content {
+            flex: 1;
+        }
+
+        .link-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: #2d3436;
+            margin-bottom: 3px;
+        }
+
+        .link-subtitle {
+            font-size: 13px;
+            color: #636e72;
+        }
+
+        .arrow {
+            color: #b2bec3;
+            font-size: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .link-card:hover .arrow {
+            transform: translateX(5px);
+            color: #ff6b9d;
+        }
+
+        /* QR Code Section */
+        .qr-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .qr-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .qr-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .qr-container {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            display: inline-block;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            position: relative;
+            z-index: 1;
+        }
+
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .qr-caption {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px 30px 30px;
+            color: #636e72;
+            font-size: 13px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 450px;
+            width: 100%;
+            position: relative;
+            animation: modalSlideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes modalSlideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #f8f9fa;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #636e72;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .close-btn:hover {
+            background: #ff6b9d;
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2d3436;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .view-reviews-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .view-reviews-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .review-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .option-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 600;
+            color: #636e72;
+        }
+
+        .option-btn.active {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            color: white;
+            border-color: #ff6b9d;
+        }
+
+        .option-btn:hover {
+            border-color: #ff6b9d;
+        }
+
+        .review-form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2d3436;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 12px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff6b9d;
+            box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .rating {
+            display: flex;
+            gap: 8px;
+            font-size: 32px;
+        }
+
+        .star {
+            cursor: pointer;
+            color: #dfe6e9;
+            transition: all 0.2s ease;
+        }
+
+        .star:hover,
+        .star.hover {
+            color: #ffeaa7;
+            transform: scale(1.2);
+        }
+
+        .star.active {
+            color: #fdcb6e;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 157, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .location-content {
+            text-align: center;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 250px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            margin: 20px 0;
+            overflow: hidden;
+            border: 2px solid #e9ecef;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff6b9d;
+            font-size: 48px;
+        }
+
+        .address {
+            font-size: 15px;
+            color: #2d3436;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .directions-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+        }
+
+        .directions-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(79, 172, 254, 0.4);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Reviews list styling */
+        .reviews-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .review-item {
+            border-radius: 12px;
+            padding: 12px;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+        }
+
+        .review-meta {
+            font-size: 13px;
+            color: #636e72;
+            margin-bottom: 6px;
+        }
+
+        /* Menu modal */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .menu-item {
+            background: #fff7fb;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #fde1f4;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .brand-name {
+                font-size: 28px;
+            }
+
+            .qr-code {
+                width: 180px;
+                height: 180px;
+            }
+
+            .welcome-text {
+                font-size: 36px;
+            }
+
+            .welcome-icon {
+                font-size: 60px;
+            }
+        }
+    </style>
 </head>
 
 <body>
     <!-- Welcome Animation -->
     <div class="welcome-overlay">
-        <div class="welcome-text">Welcome! 👋</div>
+        <div class="welcome-icon">🎂</div>
+        <div class="welcome-text">Welcome!</div>
+        <div class="welcome-subtext">Pastry Mania</div>
     </div>
 
     <div class="container">
-        <div class="logo">
-            <img src="./logo.jpg" width="100px" height="100px" alt="Pastry Mania Logo">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-wrapper">
+                <img src="./logo.jpg" alt="Pastry Mania Logo" class="logo-img">
+            </div>
+            <h1 class="brand-name">PASTRY MANIA</h1>
+            <p class="tagline">The Cake Boutique</p>
         </div>
 
-        <div class="links-container">
-            <div class="link-card" onclick="openModal('reviewModal')">
-                <div class="icon review-icon">
-                    <i class="fas fa-star"></i>
+        <!-- Content -->
+        <div class="content">
+            <h2 class="section-title">
+                <i class="fas fa-link"></i>
+                Connect With Us
+            </h2>
+
+            <div class="links-container">
+                <div class="link-card" id="reviewCard">
+                    <div class="icon review-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="link-content">
+                        <div class="link-title">Leave a Review</div>
+                        <div class="link-subtitle">Share your experience</div>
+                    </div>
+                    <div class="arrow">→</div>
                 </div>
-                <div class="link-content">
-                    <div class="link-title">Review</div>
-                    <div class="link-subtitle">Share your experience</div>
+
+                <a href="https://www.instagram.com/pastry_mania_?igsh=cnBiMWgwaWttbGg=" target="_blank"
+                    class="link-card">
+                    <div class="icon instagram-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <div class="link-content">
+                        <div class="link-title">Instagram</div>
+                        <div class="link-subtitle">Follow our sweet journey</div>
+                    </div>
+                    <div class="arrow">→</div>
+                </a>
+
+                <a href="https://wa.me/917025500740" target="_blank" class="link-card">
+                    <div class="icon whatsapp-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div class="link-content">
+                        <div class="link-title">WhatsApp</div>
+                        <div class="link-subtitle">Chat with us directly</div>
+                    </div>
+                    <div class="arrow">→</div>
+                </a>
+
+                <div class="link-card" id="locationCard">
+                    <div class="icon location-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="link-content">
+                        <div class="link-title">Our Location</div>
+                        <div class="link-subtitle">Visit our boutique</div>
+                    </div>
+                    <div class="arrow">→</div>
                 </div>
-                <div class="arrow">→</div>
             </div>
 
-            <a href="https://www.instagram.com/pastry_mania_?igsh=cnBiMWgwaWttbGg=" target="_blank" class="link-card">
-                <div class="icon instagram-icon">
-                    <i class="fab fa-instagram"></i>
+            <!-- QR Code Section -->
+            <div class="qr-section">
+                <h3 class="qr-title"><i class="fas fa-qrcode"></i> Scan to Connect</h3>
+                <div class="qr-container" id="qrContainer" style="cursor:pointer">
+                    <img src="./pastry_mania_menu.png" alt="QR Code" class="qr-code" id="qrCode">
                 </div>
-                <div class="link-content">
-                    <div class="link-title">Instagram</div>
-                    <div class="link-subtitle">Follow us on Instagram</div>
-                </div>
-                <div class="arrow">→</div>
-            </a>
-
-            <a href="https://wa.me/917025500740" target="_blank" class="link-card">
-                <div class="icon whatsapp-icon">
-                    <i class="fab fa-whatsapp"></i>
-                </div>
-                <div class="link-content">
-                    <div class="link-title">WhatsApp</div>
-                    <div class="link-subtitle">Chat with us</div>
-                </div>
-                <div class="arrow">→</div>
-            </a>
-
-            <div class="link-card" onclick="openModal('locationModal')">
-                <div class="icon location-icon">
-                    <i class="fas fa-map-marker-alt"></i>
-                </div>
-                <div class="link-content">
-                    <div class="link-title">Location</div>
-                    <div class="link-subtitle">Find us on the map</div>
-                </div>
-                <div class="arrow">→</div>
+                <p class="qr-caption">Scan with your camera to access all links / menu</p>
             </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2025 Pastry Mania. Made with ❤️ and lots of sugar!</p>
         </div>
     </div>
 
     <!-- Review Modal -->
     <div id="reviewModal" class="modal">
         <div class="modal-content">
-            <button class="close-btn" onclick="closeModal('reviewModal')">×</button>
-            <h2 class="modal-title">Leave a Review</h2>
-            <form class="review-form" onsubmit="submitReview(event)">
+            <button class="close-btn" id="closeReviewModal">×</button>
+            <div class="modal-title">
+                <span>Leave a Review</span>
+                <button class="view-reviews-btn" id="viewAllReviewsBtn">
+                    <i class="fas fa-eye"></i> View All
+                </button>
+            </div>
+
+            <div class="review-options">
+                <button class="option-btn active" id="formOptionBtn">
+                    <i class="fas fa-edit"></i> Write Review
+                </button>
+                <button class="option-btn" id="googleOptionBtn">
+                    <i class="fab fa-google"></i> Google Review
+                </button>
+            </div>
+
+            <form class="review-form" id="reviewForm">
                 <div class="form-group">
                     <label>Rating</label>
                     <div class="rating" id="rating">
@@ -85,33 +848,103 @@
                 </div>
                 <div class="form-group">
                     <label>Name</label>
-                    <input type="text" placeholder="Your name" required>
+                    <input type="text" id="reviewName" placeholder="Enter your name" required>
                 </div>
                 <div class="form-group">
                     <label>Review</label>
-                    <textarea placeholder="Share your experience..." required></textarea>
+                    <textarea id="reviewText" placeholder="Tell us about your experience..." required></textarea>
                 </div>
                 <button type="submit" class="submit-btn">Submit Review</button>
             </form>
+
+            <div id="googleReviewSection" class="hidden" style="text-align: center;">
+                <p style="margin-bottom: 20px; color: #636e72;">Click below to leave a review on Google Maps</p>
+                <a href="https://www.google.com/maps/place/Harikesav+Nilaya,+Immadihalli,+Whitefield,+Bengaluru,+Karnataka+560066"
+                    target="_blank" class="submit-btn" style="display: inline-block; text-decoration: none;">
+                    <i class="fab fa-google"></i> Write Google Review
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- All Reviews Modal -->
+    <div id="allReviewsModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeAllReviewsModal">×</button>
+            <div class="modal-title">
+                <span>All Reviews</span>
+            </div>
+            <div class="reviews-list" id="reviewsList">
+                <!-- reviews injected here -->
+            </div>
+            <!-- <div style="margin-top:14px; text-align:center;">
+                <button class="submit-btn" id="exportReviewsBtn">Export as JSON</button>
+            </div> -->
+        </div>
+    </div>
+
+    <!-- Menu Modal / QR result -->
+    <div id="menuModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeMenuModal">×</button>
+            <div class="modal-title">
+                <span>Our Menu</span>
+            </div>
+
+            <div style="margin-bottom:12px; text-align:center;">
+                <button class="view-reviews-btn" id="startScannerBtn"><i class="fas fa-camera"></i> Start QR
+                    Scanner</button>
+                <button class="view-reviews-btn" id="stopScannerBtn" style="display:none;"><i class="fas fa-stop"></i>
+                    Stop Scanner</button>
+            </div>
+
+            <div id="scannerContainer" class="map-container" style="height:300px; display:none;">
+                <!-- video stream -->
+                <video id="videoScanner" style="width:100%; height:100%; object-fit:cover;" muted autoplay
+                    playsinline></video>
+            </div>
+
+            <div id="menuContent">
+                <div class="menu-grid">
+                    <div class="menu-item"><strong>Chocolate Truffle</strong>
+                        <div>₹350</div>
+                    </div>
+                    <div class="menu-item"><strong>Red Velvet</strong>
+                        <div>₹400</div>
+                    </div>
+                    <div class="menu-item"><strong>Black Forest</strong>
+                        <div>₹300</div>
+                    </div>
+                    <div class="menu-item"><strong>Vanilla Berry</strong>
+                        <div>₹320</div>
+                    </div>
+                </div>
+                <p style="margin-top:12px; color:#636e72;">Tip: Use the scanner to open a QR link (if QR contains a menu
+                    URL).</p>
+            </div>
         </div>
     </div>
 
     <!-- Location Modal -->
     <div id="locationModal" class="modal">
         <div class="modal-content">
-            <button class="close-btn" onclick="closeModal('locationModal')">×</button>
+            <button class="close-btn" id="closeLocationModal">×</button>
             <h2 class="modal-title">Our Location</h2>
             <div class="location-content">
-                <div class="map-placeholder">
-                    <i class="fas fa-map-marked-alt"></i>
+                <div class="map-container" id="mapContainer">
+                    <!-- Embedded map -->
+                    <iframe
+                        src="https://www.google.com/maps?q=Harikesav+Nilaya,+Immadihalli,+Whitefield,+Bengaluru,+Karnataka+560066&output=embed"
+                        style="border:0; width:100%; height:100%;" allowfullscreen="" loading="lazy"></iframe>
                 </div>
                 <div class="address">
                     <strong>Pastry Mania</strong><br>
-                    Immadihalli Main Rd<br>
-                    Immadihalli, Whitefield, <br>
-                    Bengaluru, Karnataka 560066
+                    #1, Harikesav Nilaya<br>
+                    Immadihalli, Whitefield Main Road<br>
+                    Opposite Milk Dairy<br>
+                    Bengaluru, Karnataka - 560066
                 </div>
-                <a href="https://www.google.com/maps/place/Immadihalli+Main+Rd,+Bengaluru,+Karnataka/@12.9698767,77.7638635,17z/data=!3m1!4b1!4m6!3m5!1s0x3bae0de4b35260ff:0xc743e15843601c5e!8m2!3d12.9698767!4d77.7664384!16s%2Fg%2F1hjgt5g7x?authuser=0&entry=ttu&g_ep=EgoyMDI1MTAxMy4wIKXMDSoASAFQAw%3D%3D"
+                <a href="https://www.google.com/maps/place/Harikesav+Nilaya,+Immadihalli,+Whitefield,+Bengaluru,+Karnataka+560066"
                     target="_blank" class="directions-btn">
                     <i class="fas fa-directions"></i> Get Directions
                 </a>
@@ -119,7 +952,438 @@
         </div>
     </div>
 
-    <script src="./script.js"></script>
+    <script>
+        let selectedRating = 0;
+
+        /**
+         * STORAGE KEYS
+         */
+        const REVIEWS_KEY = 'pastryManiaReviews_v1';
+
+        // Load QR Code and setup event listeners
+        document.addEventListener('DOMContentLoaded', function () {
+            const qrImg = document.getElementById('qrCode');
+
+            // Handle QR code image error
+            qrImg.onerror = function () {
+                console.log('QR code image not found. Please save your QR code as qr-code.png');
+                this.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="200" height="200"%3E%3Crect fill="%23f8f9fa" width="200" height="200"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" font-size="14" fill="%23999"%3EPlace your%3C/text%3E%3Ctext x="50%25" y="60%25" dominant-baseline="middle" text-anchor="middle" font-size="14" fill="%23999"%3EQR code here%3C/text%3E%3C/svg%3E';
+            };
+
+            // Setup all event listeners
+            setupEventListeners();
+
+            // Preload reviews if any
+            loadReviewsToList();
+
+            // QR click opens menu modal
+            document.getElementById('qrContainer').addEventListener('click', openMenuModal);
+        });
+
+        function setupEventListeners() {
+            // Review card click
+            document.getElementById('reviewCard').addEventListener('click', function () {
+                openModal('reviewModal');
+            });
+
+            // Location card click
+            document.getElementById('locationCard').addEventListener('click', function () {
+                openModal('locationModal');
+            });
+
+            // Close buttons
+            document.getElementById('closeReviewModal').addEventListener('click', function () {
+                closeModal('reviewModal');
+            });
+
+            document.getElementById('closeLocationModal').addEventListener('click', function () {
+                closeModal('locationModal');
+            });
+
+            // View all reviews button -> open in-app reviews list
+            document.getElementById('viewAllReviewsBtn').addEventListener('click', function () {
+                openAllReviewsModal();
+            });
+
+            // Review option buttons
+            document.getElementById('formOptionBtn').addEventListener('click', function () {
+                selectReviewOption('form');
+            });
+
+            document.getElementById('googleOptionBtn').addEventListener('click', function () {
+                selectReviewOption('google');
+            });
+
+            // Review form submit
+            document.getElementById('reviewForm').addEventListener('submit', function (e) {
+                submitReview(e);
+            });
+
+            // Rating stars
+            const stars = document.querySelectorAll('.star');
+            stars.forEach(star => {
+                star.addEventListener('click', function () {
+                    selectedRating = parseInt(this.getAttribute('data-rating'));
+                    updateStars();
+                });
+
+                star.addEventListener('mouseenter', function () {
+                    const rating = parseInt(this.getAttribute('data-rating'));
+                    stars.forEach(s => {
+                        const sRating = parseInt(s.getAttribute('data-rating'));
+                        if (sRating <= rating) {
+                            s.classList.add('hover');
+                        } else {
+                            s.classList.remove('hover');
+                        }
+                    });
+                });
+            });
+
+            document.getElementById('rating').addEventListener('mouseleave', function () {
+                const stars = document.querySelectorAll('.star');
+                stars.forEach(s => s.classList.remove('hover'));
+            });
+
+            // Close modal when clicking outside
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', function (e) {
+                    if (e.target === this) {
+                        this.classList.remove('active');
+                        document.body.style.overflow = '';
+                        stopScannerIfActive();
+                    }
+                });
+            });
+
+            // All reviews modal close
+            document.getElementById('closeAllReviewsModal').addEventListener('click', function () {
+                closeModal('allReviewsModal');
+            });
+
+            // Export reviews button
+            document.getElementById('exportReviewsBtn').addEventListener('click', function () {
+                exportReviewsJSON();
+            });
+
+            // Menu modal controls
+            document.getElementById('closeMenuModal').addEventListener('click', function () {
+                closeModal('menuModal');
+                stopScannerIfActive();
+            });
+
+            document.getElementById('startScannerBtn').addEventListener('click', function () {
+                startScanner();
+            });
+
+            document.getElementById('stopScannerBtn').addEventListener('click', function () {
+                stopScannerIfActive();
+            });
+        }
+
+        function updateStars() {
+            const stars = document.querySelectorAll('.star');
+            stars.forEach(star => {
+                const rating = parseInt(star.getAttribute('data-rating'));
+                if (rating <= selectedRating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function selectReviewOption(option) {
+            const formBtn = document.getElementById('formOptionBtn');
+            const googleBtn = document.getElementById('googleOptionBtn');
+            const reviewForm = document.getElementById('reviewForm');
+            const googleSection = document.getElementById('googleReviewSection');
+
+            if (option === 'form') {
+                formBtn.classList.add('active');
+                googleBtn.classList.remove('active');
+                reviewForm.classList.remove('hidden');
+                googleSection.classList.add('hidden');
+            } else {
+                googleBtn.classList.add('active');
+                formBtn.classList.remove('active');
+                reviewForm.classList.add('hidden');
+                googleSection.classList.remove('hidden');
+            }
+        }
+
+        function submitReview(event) {
+            event.preventDefault();
+
+            if (selectedRating === 0) {
+                alert('Please select a rating! ⭐');
+                return;
+            }
+
+            const name = document.getElementById('reviewName').value.trim();
+            const reviewText = document.getElementById('reviewText').value.trim();
+
+            if (!name || !reviewText) {
+                alert('Please provide your name and review text.');
+                return;
+            }
+
+            const reviewObj = {
+                id: Date.now(),
+                name: name,
+                rating: selectedRating,
+                review: reviewText,
+                date: new Date().toISOString()
+            };
+
+            // Save to localStorage
+            saveReviewToStorage(reviewObj);
+
+            console.log('Review submitted:', reviewObj);
+
+            alert('Thank you for your review! ⭐ We appreciate your feedback!');
+            closeModal('reviewModal');
+
+            // Reset form
+            document.getElementById('reviewForm').reset();
+            selectedRating = 0;
+            updateStars();
+
+            // Refresh in-app reviews list so View All shows the latest
+            loadReviewsToList();
+        }
+
+        /**
+         * STORAGE HELPERS
+         */
+        function saveReviewToStorage(review) {
+            try {
+                const existing = JSON.parse(localStorage.getItem(REVIEWS_KEY) || '[]');
+                existing.unshift(review); // newest first
+                // keep last 200 reviews max
+                localStorage.setItem(REVIEWS_KEY, JSON.stringify(existing.slice(0, 200)));
+            } catch (err) {
+                console.error('Failed to save review', err);
+            }
+        }
+
+        function getReviewsFromStorage() {
+            try {
+                const existing = JSON.parse(localStorage.getItem(REVIEWS_KEY) || '[]');
+                return Array.isArray(existing) ? existing : [];
+            } catch (err) {
+                console.error('Failed to load reviews', err);
+                return [];
+            }
+        }
+
+        /**
+         * ALL REVIEWS MODAL
+         */
+        function openAllReviewsModal() {
+            loadReviewsToList();
+            openModal('allReviewsModal');
+        }
+
+        function loadReviewsToList() {
+            const container = document.getElementById('reviewsList');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const reviews = getReviewsFromStorage();
+
+            if (!reviews || reviews.length === 0) {
+                container.innerHTML = '<p style="color:#636e72; text-align:center;">No reviews yet — be the first to leave one!</p>';
+                return;
+            }
+
+            reviews.forEach(r => {
+                const item = document.createElement('div');
+                item.className = 'review-item';
+                const date = new Date(r.date);
+                item.innerHTML = `
+                    <div class="review-meta"> ${escapeHtml(r.name)} • ${'★'.repeat(r.rating)}${r.rating < 5 ? ' ' : ''} • ${date.toLocaleString()}</div>
+                    <div class="review-text">${escapeHtml(r.review)}</div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function exportReviewsJSON() {
+            const reviews = getReviewsFromStorage();
+            const blob = new Blob([JSON.stringify(reviews, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'pastry_mania_reviews.json';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+        }
+
+        // Basic HTML-escape helper
+        function escapeHtml(text) {
+            if (!text) return '';
+            return text.replace(/[&<>"'`=\/]/g, function (s) {
+                return ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#39;',
+                    '/': '&#x2F;',
+                    '`': '&#x60;',
+                    '=': '&#x3D;'
+                })[s];
+            });
+        }
+
+        /**
+         * MENU / QR handling
+         */
+        function openMenuModal() {
+            openModal('menuModal');
+        }
+
+        // Scanner variables
+        let videoStream = null;
+        let barcodeDetector = null;
+        let scanning = false;
+        let detectLoopHandle = null;
+
+        async function startScanner() {
+            // show UI
+            document.getElementById('scannerContainer').style.display = 'block';
+            document.getElementById('menuContent').style.display = 'none';
+            document.getElementById('startScannerBtn').style.display = 'none';
+            document.getElementById('stopScannerBtn').style.display = 'inline-flex';
+
+            const video = document.getElementById('videoScanner');
+
+            try {
+                // Try BarcodeDetector if available
+                if ('BarcodeDetector' in window) {
+                    const supportedFormats = await (window.BarcodeDetector && window.BarcodeDetector.getSupportedFormats ? window.BarcodeDetector.getSupportedFormats() : ['qr_code']);
+                    // create detector for QR codes
+                    barcodeDetector = new BarcodeDetector({ formats: ['qr_code'] });
+                } else {
+                    // try to use experimental navigator.barcode (some browsers) or fallback behavior
+                    barcodeDetector = null;
+                }
+
+                videoStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+                video.srcObject = videoStream;
+                await video.play();
+
+                scanning = true;
+                if (barcodeDetector) {
+                    runDetectionLoopWithBarcodeDetector(video);
+                } else {
+                    // fallback: try to use scanning using canvas + decode libraries (not available), so show instructions
+                    // We'll still attempt a naive use of ImageCapture + BarcodeDetector if available later.
+                    // If BarcodeDetector not available, inform user.
+                    detectLoopHandle = setInterval(() => {
+                        // fallback status message (no heavy operations)
+                        console.log('BarcodeDetector not available in this browser. Please open menu manually or use a supported browser.');
+                    }, 1000);
+                    alert('Camera started — but your browser does not support the BarcodeDetector API. Please use a supported browser (Chrome/Edge on Android) to auto-scan, or press "Open Menu" to view the menu.');
+                }
+            } catch (err) {
+                console.error('Failed to start camera:', err);
+                alert('Unable to access camera. Please allow camera permission or open the menu manually.');
+                stopScannerIfActive();
+            }
+        }
+
+        async function runDetectionLoopWithBarcodeDetector(video) {
+            try {
+                while (scanning && barcodeDetector) {
+                    try {
+                        const detections = await barcodeDetector.detect(video);
+                        if (detections && detections.length > 0) {
+                            const d = detections[0];
+                            const rawValue = d.rawValue || (d && d.value) || '';
+                            if (rawValue) {
+                                // handle detected QR content
+                                handleDetectedQR(rawValue);
+                                break;
+                            }
+                        }
+                    } catch (err) {
+                        console.warn('Detection error', err);
+                    }
+                    // throttle loop
+                    await new Promise(res => setTimeout(res, 300));
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function handleDetectedQR(content) {
+            // stop scanning
+            stopScannerIfActive();
+
+            // If the QR content is a URL, open it. Otherwise show it and open menu.
+            try {
+                const isUrl = /^https?:\/\//i.test(content);
+                if (isUrl) {
+                    // open url in new tab
+                    window.open(content, '_blank');
+                } else {
+                    // show content and then show menu
+                    alert('QR scanned: ' + content);
+                    openModal('menuModal');
+                }
+            } catch (err) {
+                console.error('Error handling QR content', err);
+                openModal('menuModal');
+            }
+        }
+
+        function stopScannerIfActive() {
+            scanning = false;
+            document.getElementById('scannerContainer').style.display = 'none';
+            document.getElementById('menuContent').style.display = 'block';
+            document.getElementById('startScannerBtn').style.display = 'inline-flex';
+            document.getElementById('stopScannerBtn').style.display = 'none';
+            if (detectLoopHandle) {
+                clearInterval(detectLoopHandle);
+                detectLoopHandle = null;
+            }
+            if (videoStream) {
+                const tracks = videoStream.getTracks ? videoStream.getTracks() : [];
+                tracks.forEach(t => t.stop && t.stop());
+                videoStream = null;
+            }
+            const video = document.getElementById('videoScanner');
+            if (video) {
+                video.pause();
+                video.srcObject = null;
+            }
+            barcodeDetector = null;
+        }
+
+        // extra: stop scanner when user navigates away / closes modal
+        window.addEventListener('beforeunload', stopScannerIfActive);
+    </script>
 </body>
 
 </html>
